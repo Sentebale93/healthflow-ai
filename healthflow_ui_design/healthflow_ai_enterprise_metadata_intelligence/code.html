@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealthFlow AI - Enterprise Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Using Inter for both as Geist might not be available via standard Google Fonts easily, but config maps correctly -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#031427",
+                      "on-error": "#690005",
+                      "on-surface": "#d3e4fe",
+                      "surface-container-low": "#0b1c30",
+                      "on-primary-container": "#0d0096",
+                      "on-primary": "#1000a9",
+                      "on-background": "#d3e4fe",
+                      "on-error-container": "#ffdad6",
+                      "inverse-surface": "#d3e4fe",
+                      "on-secondary": "#283044",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-tertiary": "#003824",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-secondary-fixed": "#131b2e",
+                      "on-secondary-container": "#adb4ce",
+                      "tertiary": "#4edea3",
+                      "surface": "#031427",
+                      "inverse-on-surface": "#213145",
+                      "inverse-primary": "#494bd6",
+                      "background": "#031427",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-tint": "#c0c1ff",
+                      "surface-container-high": "#1b2b3f",
+                      "on-tertiary-fixed": "#002113",
+                      "surface-bright": "#2a3a4f",
+                      "on-tertiary-container": "#000703",
+                      "error": "#ffb4ab",
+                      "outline-variant": "#464554",
+                      "primary-container": "#8083ff",
+                      "primary": "#c0c1ff",
+                      "secondary-fixed": "#dae2fd",
+                      "secondary": "#bec6e0",
+                      "error-container": "#93000a",
+                      "surface-container-highest": "#26364a",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "secondary-container": "#3f465c",
+                      "tertiary-fixed": "#6ffbbe",
+                      "primary-fixed": "#e1e0ff",
+                      "surface-container-lowest": "#000f21",
+                      "surface-variant": "#26364a",
+                      "surface-container": "#102034",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "tertiary-container": "#00885d",
+                      "outline": "#908fa0",
+                      "on-primary-fixed": "#07006c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1440px",
+                      "base": "4px",
+                      "stack-xs": "4px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "stack-xl": "48px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter", "sans-serif"
+                      ],
+                      "body-md": [
+                              "Inter", "sans-serif"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter", "sans-serif"
+                      ],
+                      "display-lg": [
+                              "Inter", "sans-serif"
+                      ],
+                      "code-sm": [
+                              "monospace"
+                      ],
+                      "headline-md": [
+                              "Inter", "sans-serif"
+                      ],
+                      "headline-lg": [
+                              "Inter", "sans-serif"
+                      ],
+                      "body-lg": [
+                              "Inter", "sans-serif"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+        body {
+            background-color: #031427;
+            color: #d3e4fe;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hero-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(192,193,255,0.1) 0%, rgba(3,20,39,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            background-color: rgba(3, 20, 39, 0.7);
+        }
+        .ai-border {
+            border: 1px solid rgba(192, 193, 255, 0.2);
+            position: relative;
+        }
+        .ai-border::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            background: linear-gradient(45deg, transparent, rgba(192,193,255,0.3), transparent);
+            z-index: -1;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col relative overflow-x-hidden">
+<div class="hero-glow"></div>
+<!-- Navigation (Suppressed SideNav/BottomNav for landing page, creating custom Top Nav) -->
+<header class="fixed top-0 w-full z-50 nav-blur border-b border-outline-variant h-16 flex items-center px-gutter">
+<div class="max-w-container-max mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-2 text-headline-md font-headline-md font-bold text-on-surface">
+<span class="material-symbols-outlined text-primary">health_and_safety</span>
+                HealthFlow AI
+            </div>
+<nav class="hidden md:flex gap-8 text-label-md font-label-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#agents">AI Agents</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#architecture">Architecture</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="hidden md:block text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Log In</a>
+<a class="bg-primary text-on-primary px-4 py-2 rounded text-label-md font-label-md font-bold hover:bg-primary-container transition-colors" href="#">View Demo</a>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-32 pb-24 z-10">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-gutter flex flex-col items-center text-center mb-32">
+<h1 class="text-display-lg font-display-lg text-on-surface max-w-4xl mb-6">
+                Turn Healthcare Metadata into <span class="text-primary">Actionable Intelligence</span>
+</h1>
+<p class="text-headline-md font-headline-md text-on-surface-variant max-w-3xl mb-10">
+                HealthFlow AI uses DataHub and AI-powered agents to detect metadata risks, analyze lineage, and protect healthcare machine learning systems before operational issues affect patient care.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 mb-20">
+<a class="bg-primary text-on-primary px-8 py-3 rounded-lg text-body-lg font-body-lg font-bold hover:bg-primary-container transition-colors shadow-lg" href="#">
+                    View Demo
+                </a>
+<a class="border border-outline-variant text-on-surface px-8 py-3 rounded-lg text-body-lg font-body-lg hover:bg-surface-container-high transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">code</span>
+                    Explore GitHub
+                </a>
+</div>
+<!-- Hero Image -->
+<div class="w-full max-w-5xl rounded-xl border border-outline-variant bg-surface-container-low p-2 shadow-2xl relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10 h-32 bottom-0 top-auto"></div>
+<img class="w-full h-auto rounded-lg object-cover border border-surface-variant" data-alt="A highly complex, abstract digital network visualization featuring interconnected glowing data nodes and sweeping lines in deep navy blues and vibrant indigo. The aesthetic is modern, high-tech, and precise, representing enterprise machine learning systems and metadata lineage in a dark mode UI context. The mood is sophisticated and authoritative, utilizing sharp contrast and minimal noise." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</section>
+<!-- Trusted By Section -->
+<section class="max-w-container-max mx-auto px-gutter mb-32 border-y border-outline-variant py-10 bg-surface-container-lowest/50">
+<p class="text-center text-label-md font-label-md text-on-surface-variant mb-6 uppercase tracking-wider">Trusted by Leading Healthcare Innovators</p>
+<div class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60 grayscale">
+<div class="flex items-center gap-2 text-headline-md font-headline-md text-on-surface font-bold">
+<span class="material-symbols-outlined text-3xl">ecg_heart</span> Aether Health
+                </div>
+<div class="flex items-center gap-2 text-headline-md font-headline-md text-on-surface font-bold">
+<span class="material-symbols-outlined text-3xl">biotech</span> Nexus Genomics
+                </div>
+<div class="flex items-center gap-2 text-headline-md font-headline-md text-on-surface font-bold">
+<span class="material-symbols-outlined text-3xl">medication</span> Vertex Pharma
+                </div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-outline-variant bg-surface-container-lowest py-12 px-gutter">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center">
+<div class="flex items-center gap-2 text-headline-md font-headline-md font-bold text-on-surface mb-6 md:mb-0">
+<span class="material-symbols-outlined text-primary">health_and_safety</span>
+                HealthFlow AI
+            </div>
+<div class="flex gap-8 text-label-md font-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Product</a>
+<a class="hover:text-primary transition-colors" href="#">Resources</a>
+<a class="hover:text-primary transition-colors" href="#">Company</a>
+<a class="hover:text-primary transition-colors" href="#">Legal</a>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-8 flex justify-center">
+<span class="bg-surface-container-high text-tertiary px-3 py-1 rounded-full text-label-md font-label-md flex items-center gap-2 border border-tertiary/20">
+<span class="material-symbols-outlined text-sm">verified</span>
+                Built for Enterprise Healthcare
+            </span>
+</div>
+</footer>
+</body></html>

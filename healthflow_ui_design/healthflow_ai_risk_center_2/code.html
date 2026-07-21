@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Risk Center - HealthFlow AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#283044",
+                        "inverse-primary": "#494bd6",
+                        "surface": "#031427",
+                        "surface-dim": "#031427",
+                        "on-surface": "#d3e4fe",
+                        "surface-container": "#102034",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface-variant": "#c7c4d7",
+                        "outline-variant": "#464554",
+                        "on-error-container": "#ffdad6",
+                        "background": "#031427",
+                        "tertiary": "#4edea3",
+                        "on-tertiary-container": "#000703",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#0b1c30",
+                        "on-secondary-fixed": "#131b2e",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "primary": "#c0c1ff",
+                        "surface-variant": "#26364a",
+                        "secondary": "#bec6e0",
+                        "surface-container-highest": "#26364a",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-primary-fixed": "#07006c",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed": "#e1e0ff",
+                        "secondary-container": "#3f465c",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#00885d",
+                        "primary-container": "#8083ff",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-lowest": "#000f21",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#adb4ce",
+                        "on-tertiary": "#003824",
+                        "on-primary": "#1000a9",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-tint": "#c0c1ff",
+                        "inverse-surface": "#d3e4fe",
+                        "surface-bright": "#2a3a4f",
+                        "on-primary-container": "#0d0096",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#213145",
+                        "outline": "#908fa0",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "surface-container-high": "#1b2b3f",
+                        "on-background": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "stack-xl": "48px",
+                        "stack-md": "16px",
+                        "stack-xs": "4px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist"],
+                        "code-sm": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "code-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        /* Tonal Layering for Depth */
+        .glass-panel { background: rgba(38, 54, 74, 0.4); backdrop-filter: blur(12px); border: 1px solid theme('colors.outline-variant'); }
+        .ai-border { background: linear-gradient(theme('colors.surface-container'), theme('colors.surface-container')) padding-box, linear-gradient(45deg, theme('colors.primary-container'), theme('colors.tertiary-container')) border-box; border: 1px solid transparent; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="w-[240px] h-screen fixed left-0 top-0 bg-background border-r border-outline-variant flex flex-col py-stack-lg z-20">
+<div class="px-gutter mb-stack-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">HealthFlow AI</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Enterprise Intelligence</p>
+</div>
+<div class="px-stack-sm flex-grow overflow-y-auto space-y-1">
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">database</span>
+<span class="text-body-md font-body-md">Metadata Explorer</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">account_tree</span>
+<span class="text-body-md font-body-md">Lineage</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">smart_toy</span>
+<span class="text-body-md font-body-md">AI Agents</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-primary font-bold bg-surface-container-high border-r-2 border-primary transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">gavel</span>
+<span class="text-body-md font-body-md">Risk Center</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">notifications</span>
+<span class="text-body-md font-body-md">Alerts</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">assessment</span>
+<span class="text-body-md font-body-md">Reports</span>
+</a>
+<a class="flex items-center px-stack-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined mr-stack-sm">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</div>
+<div class="px-gutter mt-auto pt-stack-md border-t border-outline-variant space-y-2">
+<button class="w-full flex items-center justify-center py-2 bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:bg-primary-fixed transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px] mr-2">add</span> Add Workspace
+            </button>
+<div class="flex items-center justify-between mt-stack-md pt-stack-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center" href="#" title="Help">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</a>
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of an abstract, iridescent blue and silver metallic fluid texture serving as a futuristic avatar. The lighting is sharp, creating high-contrast reflections. The style is hyper-realistic and modern, matching a dark corporate theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDptMt8aeQRlTCvFDNpECs-pOTk07294UVSP5sk83vSludWwmq9g3Aut7uWqxqlXjib1YSkjAT0_gLq96t4RuMo381EM3yXvJ4sYOThNejh5Uxuwt_nQaMV1IzbRUQqxABt1eRt0FEG3R1-9zqzUs0M1F-qkFv8FMEFSGWmJcUiVZYFMEiadftBH3F4wmooUO5SDP9nqAHNjlwfYFvWbNTVRmZC9kpmpMKfrp5x9m8HoG0o333AB76n7CM31txk9FesVy3mhmdknwWk"/>
+</div>
+<a class="text-on-surface-variant hover:text-error transition-colors flex items-center" href="#" title="Logout">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[240px] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-gutter z-10">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search metadata, entities, agents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-stack-md ml-auto">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative cursor-pointer duration-150">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer duration-150">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 mt-16 p-margin-desktop bg-surface-dim overflow-y-auto">
+<div class="max-w-[1440px] mx-auto space-y-stack-lg">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-md mb-stack-lg">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-1">Risk Center</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Enterprise threat monitoring and mitigation surface.</p>
+</div>
+<div class="flex flex-wrap gap-stack-sm items-center">
+<div class="relative">
+<select class="appearance-none bg-surface-container border border-outline-variant rounded-md py-1.5 pl-3 pr-8 text-label-md font-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Severity: All</option>
+<option>Severity: Critical</option>
+<option>Severity: High</option>
+<option>Severity: Medium</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container border border-outline-variant rounded-md py-1.5 pl-3 pr-8 text-label-md font-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Owner: All Domains</option>
+<option>Owner: Dr. Carter</option>
+<option>Owner: Data Eng Team</option>
+<option>Owner: ML Ops</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+<button class="flex items-center justify-center py-1.5 px-3 bg-surface-container border border-outline-variant text-on-surface rounded-md text-label-md font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[16px] mr-1">filter_list</span> More Filters
+                        </button>
+</div>
+</div>
+<!-- Risk Overview Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Card 1: Critical -->
+<div class="bg-surface-container rounded-xl p-stack-md border border-error/50 flex flex-col justify-between hover:border-error transition-colors relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error/10 rounded-full blur-2xl group-hover:bg-error/20 transition-all"></div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Critical Incidents</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div class="relative z-10">
+<div class="text-display-lg font-display-lg text-on-surface">12</div>
+<div class="text-label-md font-label-md text-error flex items-center mt-1">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> +3 since yesterday
+                            </div>
+</div>
+</div>
+<!-- Card 2: High Risk Datasets -->
+<div class="bg-surface-container rounded-xl p-stack-md border border-outline-variant flex flex-col justify-between hover:border-outline transition-colors relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-all"></div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">High Risk Datasets</span>
+<span class="material-symbols-outlined text-tertiary">dataset</span>
+</div>
+<div class="relative z-10">
+<div class="text-display-lg font-display-lg text-on-surface">48</div>
+<div class="text-label-md font-label-md text-on-surface-variant mt-1">
+                                Requires immediate audit
+                            </div>
+</div>
+</div>
+<!-- Card 3: Broken Pipelines -->
+<div class="bg-surface-container rounded-xl p-stack-md border border-outline-variant flex flex-col justify-between hover:border-outline transition-colors relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-[#fbbf24]/5 rounded-full blur-2xl group-hover:bg-[#fbbf24]/10 transition-all"></div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Broken Pipelines</span>
+<span class="material-symbols-outlined text-[#fbbf24]">route</span>
+</div>
+<div class="relative z-10">
+<div class="text-display-lg font-display-lg text-on-surface">7</div>
+<div class="text-label-md font-label-md text-on-surface-variant mt-1">
+                                Affecting 3 downstreams
+                            </div>
+</div>
+</div>
+<!-- Card 4: ML Models -->
+<div class="bg-surface-container rounded-xl p-stack-md border border-outline-variant flex flex-col justify-between hover:border-outline transition-colors relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/10 rounded-full blur-2xl group-hover:bg-primary-container/20 transition-all"></div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Models at Risk</span>
+<span class="material-symbols-outlined text-primary-container">model_training</span>
+</div>
+<div class="relative z-10">
+<div class="text-display-lg font-display-lg text-on-surface">4</div>
+<div class="text-label-md font-label-md text-primary mt-1 flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">auto_awesome</span> Drift detected
+                            </div>
+</div>
+</div>
+</section>
+<!-- Complex Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Primary Column: Critical Incidents (Span 2) -->
+<div class="lg:col-span-2 space-y-gutter">
+<!-- Critical Incidents Feed -->
+<div class="bg-surface-container rounded-xl border border-outline-variant flex flex-col">
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center">
+<span class="w-2 h-2 rounded-full bg-error mr-2 animate-pulse"></span>
+                                    Critical Incidents Action Center
+                                </h3>
+<button class="text-label-md font-label-md text-primary hover:text-primary-fixed transition-colors">View All</button>
+</div>
+<div class="divide-y divide-outline-variant flex-1 overflow-y-auto max-h-[500px]">
+<!-- Incident Item 1 -->
+<div class="p-stack-md hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-error/10 border border-error/30 text-error text-[10px] font-label-md uppercase tracking-wide flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1"></span> Critical
+                                            </span>
+<span class="text-body-md font-code-sm text-on-surface-variant">INC-9921</span>
+<span class="text-label-md text-on-surface-variant bg-surface px-1.5 rounded">PHI Exposure Risk</span>
+</div>
+<span class="text-label-md text-on-surface-variant">12m ago</span>
+</div>
+<h4 class="text-body-lg font-headline-md text-on-surface mb-1">Unmasked SSN detected in 'Patient_Intake_V2' table</h4>
+<p class="text-body-md text-on-surface-variant mb-3">Data scanning agent identified 450 rows matching SSN patterns in a column previously marked as scrubbed.</p>
+<!-- AI Insight Snippet -->
+<div class="ai-border rounded-lg p-3 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-xl"></div>
+<div class="flex items-start gap-3 relative z-10">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">auto_awesome</span>
+<div>
+<div class="text-label-md font-label-md text-primary mb-0.5 uppercase tracking-wide">AI Recommendation</div>
+<p class="text-body-md font-code-sm text-on-surface leading-relaxed">Execute emergency masking script `mask_ssn_v2.py`. Re-run dbt model `patient_core_transform` to propagate changes to downstream analytics.</p>
+</div>
+</div>
+</div>
+<div class="mt-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1 bg-surface border border-outline-variant rounded hover:bg-surface-variant text-label-md text-on-surface transition-colors">Assign to Me</button>
+<button class="px-3 py-1 bg-primary text-on-primary rounded hover:bg-primary-fixed text-label-md transition-colors">Execute Script</button>
+</div>
+</div>
+<!-- Incident Item 2 -->
+<div class="p-stack-md hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-[#fbbf24]/10 border border-[#fbbf24]/30 text-[#fbbf24] text-[10px] font-label-md uppercase tracking-wide flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-[#fbbf24] mr-1"></span> High
+                                            </span>
+<span class="text-body-md font-code-sm text-on-surface-variant">INC-9918</span>
+<span class="text-label-md text-on-surface-variant bg-surface px-1.5 rounded">Compliance</span>
+</div>
+<span class="text-label-md text-on-surface-variant">45m ago</span>
+</div>
+<h4 class="text-body-lg font-headline-md text-on-surface mb-1">Missing Consent Flags in European Region Cohort</h4>
+<p class="text-body-md text-on-surface-variant">GDPR compliance rule failed. 'consent_granted_date' is null for 12,000 newly ingested records.</p>
+</div>
+</div>
+</div>
+<!-- High Risk Datasets Table -->
+<div class="bg-surface-container rounded-xl border border-outline-variant overflow-hidden">
+<div class="p-stack-md border-b border-outline-variant">
+<h3 class="text-headline-md font-headline-md text-on-surface">High Risk Datasets</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface/50">
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant uppercase">Dataset Name</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant uppercase">Risk Score</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant uppercase">Owner</th>
+<th class="px-4 py-3 text-label-md font-label-md text-on-surface-variant uppercase">Business Impact</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="px-4 py-3 text-body-md font-code-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">table</span> `prod.claims.historical`
+                                            </td>
+<td class="px-4 py-3">
+<div class="w-full bg-surface h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-error w-3/4 h-full rounded-full"></div>
+</div>
+<span class="text-code-sm text-error mt-1 block">92/100</span>
+</td>
+<td class="px-4 py-3 text-body-md text-on-surface-variant">Data Eng Team</td>
+<td class="px-4 py-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-label-md bg-error/10 text-error border border-error/20">HIGH</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="px-4 py-3 text-body-md font-code-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">table</span> `staging.telemetry.raw`
+                                            </td>
+<td class="px-4 py-3">
+<div class="w-full bg-surface h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-[#fbbf24] w-1/2 h-full rounded-full"></div>
+</div>
+<span class="text-code-sm text-[#fbbf24] mt-1 block">68/100</span>
+</td>
+<td class="px-4 py-3 text-body-md text-on-surface-variant">Dr. Carter</td>
+<td class="px-4 py-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-label-md bg-[#fbbf24]/10 text-[#fbbf24] border border-[#fbbf24]/20">MEDIUM</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Secondary Column: Models & Analysis (Span 1) -->
+<div class="space-y-gutter">
+<!-- ML Models at Risk List -->
+<div class="bg-surface-container rounded-xl border border-outline-variant flex flex-col h-[400px]">
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center bg-surface/30">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">model_training</span>
+                                    ML Models at Risk
+                                </h3>
+</div>
+<div class="p-stack-md space-y-4 overflow-y-auto flex-1">
+<!-- Model Item 1 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-3 hover:border-outline transition-colors">
+<div class="flex justify-between items-start mb-2">
+<div class="text-body-md font-code-sm text-on-surface">readmission_predictor_v4</div>
+<span class="px-1.5 py-0.5 bg-error/10 text-error rounded text-[10px] font-label-md border border-error/20">Feature Drift</span>
+</div>
+<div class="text-label-md text-on-surface-variant mb-2">Age demographic inputs skewed >15% from training baseline.</div>
+<div class="text-code-sm text-primary flex items-start gap-1 bg-primary/5 p-2 rounded border border-primary/10">
+<span class="material-symbols-outlined text-[14px] mt-0.5">lightbulb</span>
+<span>Retrain model with updated Q3 demographic distributions.</span>
+</div>
+</div>
+<!-- Model Item 2 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-3 hover:border-outline transition-colors">
+<div class="flex justify-between items-start mb-2">
+<div class="text-body-md font-code-sm text-on-surface">triage_nlp_classifier</div>
+<span class="px-1.5 py-0.5 bg-[#fbbf24]/10 text-[#fbbf24] rounded text-[10px] font-label-md border border-[#fbbf24]/20">Data Quality</span>
+</div>
+<div class="text-label-md text-on-surface-variant mb-2">Missing text bodies in 5% of recent inference requests.</div>
+<div class="text-code-sm text-primary flex items-start gap-1 bg-primary/5 p-2 rounded border border-primary/10">
+<span class="material-symbols-outlined text-[14px] mt-0.5">lightbulb</span>
+<span>Investigate upstream API gateway null payloads.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Business Impact Visualization -->
+<div class="bg-surface-container rounded-xl border border-outline-variant p-stack-md h-[400px] flex flex-col">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-1">Exposure Over Time</h3>
+<p class="text-label-md text-on-surface-variant mb-4">Rolling 30-day cumulative risk score.</p>
+<div class="flex-1 relative rounded-lg overflow-hidden border border-outline-variant/30 bg-surface/50">
+<!-- Decorative Graph Background Placeholder -->
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="A minimalist, abstract digital data visualization chart. It features a dark slate background with a smooth, glowing line graph in neon purple and indigo, representing data trending slightly upwards. The aesthetic is clean, high-tech, and corporate, fitting a modern dashboard." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZtJCFrf1h25vim4i-_ZcnzS6HCDfars_pYOmpnB0n5vdHoab-9xxcD-IHpkuuvoccENk7KoRXLZPi8Cnzx-Fkb7lBEYYTmEUR791nb1BbHo9DQdTR-PJxhdWpUu8L0lo9CfFTxNOCdIuJ-JxHhmK_Cxpz9PZQlffvvXdUibr5NG3fg2M5VCmGEE_5LWB1dN6UqSgo7M7EF0TXfxiksaIV5eZRb2Dtj6Y3ofIH2aybHd8oQc0WE0hAiEvcLIFjSfD_5iw_Tbn3Wzgw')"></div>
+<!-- Overlay stats -->
+<div class="absolute bottom-4 left-4 right-4 flex justify-between">
+<div class="glass-panel px-3 py-2 rounded">
+<div class="text-label-md text-on-surface-variant">Current Risk Index</div>
+<div class="text-headline-md text-on-surface">84.2 <span class="text-error text-label-md ml-1">↑ +2.1</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
